@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institut AZ - Panel Super Admin Global</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .active-tab { background-color: #F8BBD0 !important; color: white !important; font-weight: bold; }
+        .hidden-section { display: none !important; }
+    </style>
+</head>
+<body class="bg-slate-50 flex h-screen text-slate-800 font-sans">
+
+    <!-- BARRE LATÉRALE DE NAVIGATION (SIDEBAR) -->
+    <div class="w-64 bg-slate-900 text-white flex flex-col shadow-xl">
+        <div class="p-6 text-2xl font-bold tracking-wider border-b border-slate-800 text-center">
+            INSTITUT <span class="text-pink-400">AZ</span>
+        </div>
+        <nav class="flex-1 p-4 space-y-1.5 mt-4 overflow-y-auto">
+            <button id="btn-tab-stats" class="w-full flex items-center space-x-3 p-3 rounded-xl active-tab text-left text-sm transition">
+                <span>📊</span> <span>Tableau de Bord</span>
+            </button>
+            <button id="btn-tab-users" class="w-full flex items-center space-x-3 p-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white text-left text-sm transition">
+                <span>👥</span> <span>Utilisateurs</span>
+            </button>
+            <button id="btn-tab-payments" class="w-full flex items-center space-x-3 p-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white text-left text-sm transition">
+                <span>📩</span> <span>Demandes de Solde</span>
+            </button>
+            <button id="btn-tab-formations" class="w-full flex items-center space-x-3 p-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white text-left text-sm transition">
+                <span>📚</span> <span>Formations</span>
+            </button>
+            <button id="btn-tab-services" class="w-full flex items-center space-x-3 p-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white text-left text-sm transition">
+                <span>💼</span> <span>Services</span>
+            </button>
+            <button id="btn-tab-notifications" class="w-full flex items-center space-x-3 p-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white text-left text-sm transition">
+                <span>🔔</span> <span>Notifications</span>
+            </button>
+            <button id="btn-tab-archives" class="w-full flex items-center space-x-3 p-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white text-left text-sm transition">
+                <span>📜</span> <span>Archives / Historique</span>
+            </button>
+            <button id="btn-tab-settings" class="w-full flex items-center space-x-3 p-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white text-left text-sm transition">
+                <span>⚙️</span> <span>Configuration App</span>
+            </button>
+        </nav>
+        <div class="p-4 border-t border-slate-800 text-xs text-center text-slate-500">
+            AZ Admin Panel v2.0
+        </div>
+    </div>
+
+    <!-- CONTENEUR GLOBAL DE DROITE -->
+    <div class="flex-1 flex flex-col overflow-y-auto">
+        
+        <!-- HEADER -->
+        <header class="bg-white shadow-sm border-b border-slate-200 px-8 py-4 flex justify-between items-center">
+            <h1 id="main-title" class="text-xl font-bold text-slate-800">Tableau de Bord</h1>
+            <span class="text-sm font-medium bg-slate-100 px-3 py-1.5 rounded-full text-slate-600">Console Centrale</span>
+        </header>
+
+        <!-- ================= SECTION : STATISTIQUES ================= -->
+        <main id="section-stats" class="p-8 space-y-6">
+            <h2 class="text-lg font-bold text-slate-800">Vue d'ensemble de l'activité</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center space-x-4">
+                    <div class="p-4 bg-pink-50 rounded-xl text-2xl">👥</div>
+                    <div>
+                        <h3 class="text-slate-400 text-sm font-medium uppercase tracking-wider">Utilisateurs</h3>
+                        <p class="text-3xl font-extrabold text-slate-800 mt-1" id="stat-users-count">0</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center space-x-4">
+                    <div class="p-4 bg-amber-50 rounded-xl text-2xl">📩</div>
+                    <div>
+                        <h3 class="text-slate-400 text-sm font-medium uppercase tracking-wider">Demandes Reçues</h3>
+                        <p class="text-3xl font-extrabold text-slate-800 mt-1" id="stat-payments-count">0</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center space-x-4">
+                    <div class="p-4 bg-emerald-50 rounded-xl text-2xl">💳</div>
+                    <div>
+                        <h3 class="text-slate-400 text-sm font-medium uppercase tracking-wider">Flux Total Cumulé</h3>
+                        <p class="text-3xl font-extrabold text-emerald-600 mt-1" id="stat-revenue-count">0 FCFA</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center space-x-4">
+                    <div class="p-4 bg-blue-50 rounded-xl text-2xl">📚</div>
+                    <div>
+                        <h3 class="text-slate-400 text-sm font-medium uppercase tracking-wider">Cours en Ligne</h3>
+                        <p class="text-3xl font-extrabold text-slate-800 mt-1" id="stat-formations-count">0</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center space-x-4">
+                    <div class="p-4 bg-indigo-50 rounded-xl text-2xl">💼</div>
+                    <div>
+                        <h3 class="text-slate-400 text-sm font-medium uppercase tracking-wider">Services Actifs</h3>
+                        <p class="text-3xl font-extrabold text-slate-800 mt-1" id="stat-services-count">0</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================= SECTION : UTILISATEURS ================= -->
+        <main id="section-users" class="p-8 space-y-6 hidden-section">
+            <input type="text" id="search-user" placeholder="Rechercher un utilisateur par son nom..." class="w-full p-4 bg-white rounded-xl shadow-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 uppercase text-xs font-semibold tracking-wider border-b border-slate-100">
+                            <th class="p-4 pl-6">Nom</th>
+                            <th class="p-4">Adresse Email</th>
+                            <th class="p-4">Solde actuel</th>
+                            <th class="p-4 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="web-users-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- ================= SECTION : DEMANDES DE PAIEMENT ================= -->
+        <main id="section-payments" class="p-8 space-y-6 hidden-section">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 uppercase text-xs font-semibold tracking-wider border-b border-slate-100">
+                            <th class="p-4 pl-6">ID Client (UID)</th>
+                            <th class="p-4">Numéro de dépôt</th>
+                            <th class="p-4">Montant Demandé</th>
+                            <th class="p-4">Statut</th>
+                            <th class="p-4 text-center">Décision Admin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="web-payments-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- ================= SECTION : FORMATIONS ================= -->
+        <main id="section-formations" class="p-8 space-y-6 hidden-section">
+            <div class="flex justify-between items-center">
+                <h2 class="text-lg font-bold text-slate-800">Catalogue de formation</h2>
+                <button id="btn-open-add-formation" class="bg-pink-400 hover:bg-pink-500 text-white font-bold px-5 py-2.5 rounded-xl shadow-sm transition">➕ Nouvelle Formation</button>
+            </div>
+            <div id="formations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </main>
+
+        <!-- ================= SECTION : SERVICES ================= -->
+        <main id="section-services" class="p-8 space-y-6 hidden-section">
+            <div class="flex justify-between items-center">
+                <h2 class="text-lg font-bold text-slate-800">Offre de Prestations</h2>
+                <button id="btn-open-add-service" class="bg-pink-400 hover:bg-pink-500 text-white font-bold px-5 py-2.5 rounded-xl shadow-sm transition">➕ Nouveau Service</button>
+            </div>
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </main>
+
+        <!-- ================= SECTION : NOTIFICATIONS ================= -->
+        <main id="section-notifications" class="p-8 space-y-6 hidden-section">
+            <div class="max-w-xl bg-white p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                <h2 class="text-lg font-bold text-slate-800 mb-2">Diffuser une notification générale</h2>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Titre de la notification</label>
+                    <input type="text" id="notif-title" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Message</label>
+                    <textarea id="notif-message" rows="4" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
+                </div>
+                <button id="btn-send-notif" class="w-full py-3.5 bg-pink-400 hover:bg-pink-500 text-white font-bold rounded-xl shadow-md transition">🚀 Envoyer à tous les membres</button>
+            </div>
+        </main>
+
+        <!-- ================= SECTION : ARCHIVES ================= -->
+        <main id="section-archives" class="p-8 space-y-6 hidden-section">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 uppercase text-xs font-semibold tracking-wider border-b border-slate-100">
+                            <th class="p-4 pl-6">Type d'Action</th>
+                            <th class="p-4">Utilisateur</th>
+                            <th class="p-4">Montant</th>
+                            <th class="p-4">Date</th>
+                            <th class="p-4">Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody id="web-archives-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- ================= SECTION : CONFIGURATION GENERALE ================= -->
+        <main id="section-settings" class="p-8 space-y-6 hidden-section">
+            <div class="max-w-xl bg-white p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                <h2 class="text-lg font-bold text-slate-800 mb-2">Paramètres système de l'application</h2>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Nom de l'application (app_name)</label>
+                    <input type="text" id="settings-app-name" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Email de Support (contact_email)</label>
+                    <input type="email" id="settings-email" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Numéro WhatsApp (whatsapp)</label>
+                    <input type="text" id="settings-whatsapp" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300" />
+                </div>
+                <button id="btn-save-settings" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-md transition">💾 Mettre à jour les variables</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODALE COMMUNE (FORMATIONS / SERVICES) -->
+    <div id="editor-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden-section">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden border border-slate-100">
+            <div class="p-6 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                <h3 id="modal-editor-title" class="font-bold text-slate-800 text-lg">Éditeur</h3>
+                <button id="btn-close-modal" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <input type="hidden" id="form-key" />
+                <input type="hidden" id="form-mode-type" />
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="col-span-1">
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Icône</label>
+                        <input type="text" id="form-icon" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none" />
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Numéro Contact</label>
+                        <input type="text" id="form-number" placeholder="Optionnel" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Titre</label>
+                    <input type="text" id="form-title" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Description</label>
+                    <textarea id="form-desc" rows="3" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Tarif (FCFA)</label>
+                        <input type="number" id="form-price" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Lien Externe</label>
+                        <input type="text" id="form-link" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none" />
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 border-t border-slate-100 bg-slate-50 flex space-x-3 justify-end">
+                <button id="btn-cancel-modal" class="px-4 py-2 rounded-xl text-slate-500 font-medium">Annuler</button>
+                <button id="btn-save-modal" class="px-5 py-2 rounded-xl bg-pink-400 text-white font-bold">Sauvegarder</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
